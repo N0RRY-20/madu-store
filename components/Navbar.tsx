@@ -13,10 +13,20 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 
+import { authClient } from "@/lib/auth-client";
+
+const signIn = async () => {
+  await authClient.signIn.social({
+    provider: "google",
+    callbackURL: "/", // Redirect ke beranda setelah login
+  });
+};
+
 const navLinks = [
   { href: "/", label: "Beranda", active: true },
   { href: "/produk", label: "Produk Kami" },
   { href: "/tentang", label: "Tentang Madu" },
+  { href: "/blog", label: "Artikel & Resep" },
   { href: "/kontak", label: "Kontak" },
 ];
 
@@ -76,13 +86,30 @@ export default function Navbar() {
 
           {/* Icons (Desktop) */}
           <div className="hidden lg:flex items-center space-x-2">
-            <Button variant="ghost" size="icon" className="text-white hover:text-amber-400 hover:bg-stone-800/50">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-amber-400 hover:bg-stone-800/50"
+            >
               <Search size={20} />
             </Button>
-            <Button variant="ghost" size="icon" className="text-white hover:text-amber-400 hover:bg-stone-800/50">
-              <User size={20} />
+            <Button
+              variant="ghost"
+              className="group text-white hover:text-amber-400 hover:bg-stone-800/50 rounded-full h-10 px-2.5 transition-all duration-300 ease-in-out"
+              asChild
+            >
+              <Button onClick={signIn} className="flex items-center cursor-pointer">
+                <User size={20} className="shrink-0" />
+                <span className="max-w-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out group-hover:max-w-[60px] group-hover:opacity-100 group-hover:ml-2 font-medium text-sm whitespace-nowrap">
+                  Login
+                </span>
+              </Button>
             </Button>
-            <Button variant="ghost" size="icon" className="text-white hover:text-amber-400 hover:bg-stone-800/50 relative">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:text-amber-400 hover:bg-stone-800/50 relative"
+            >
               <ShoppingCart size={20} />
               <span className="absolute -top-1 -right-1 bg-amber-500 text-stone-950 text-[10px] font-bold rounded-full h-[18px] w-[18px] flex items-center justify-center">
                 2
@@ -135,13 +162,29 @@ export default function Navbar() {
 
         {/* Mobile Icons */}
         <div className="flex gap-4 mt-4 border-t border-white/10 pt-8">
-          <Button variant="ghost" size="icon-lg" className="text-white hover:text-amber-400 hover:bg-stone-800/50">
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className="text-white hover:text-amber-400 hover:bg-stone-800/50"
+          >
             <Search size={24} />
           </Button>
-          <Button variant="ghost" size="icon-lg" className="text-white hover:text-amber-400 hover:bg-stone-800/50">
-            <User size={24} />
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className="text-white hover:text-amber-400 hover:bg-stone-800/50"
+            asChild
+          >
+            <Link href="/login">
+              <User size={24} />
+              <span className="sr-only">Login</span>
+            </Link>
           </Button>
-          <Button variant="ghost" size="icon-lg" className="text-white hover:text-amber-400 hover:bg-stone-800/50 relative">
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className="text-white hover:text-amber-400 hover:bg-stone-800/50 relative"
+          >
             <ShoppingCart size={24} />
             <span className="absolute -top-1 -right-1 bg-amber-500 text-stone-950 text-[10px] font-bold rounded-full h-[18px] w-[18px] flex items-center justify-center">
               2
