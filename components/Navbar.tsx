@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, X, ShoppingCart, Search, User, LogOut, Package, Settings, Heart } from "lucide-react";
+import { Menu, X, ShoppingCart, Search, User, LogOut, Package, Settings, Heart, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -136,6 +136,14 @@ export default function Navbar() {
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-stone-800" />
                   <DropdownMenuGroup>
+                    {session.user.role === "admin" && (
+                      <DropdownMenuItem asChild className="hover:bg-amber-500/10 hover:text-amber-500 focus:bg-amber-500/10 focus:text-amber-500 cursor-pointer">
+                        <Link href="/dashboard" className="flex w-full items-center">
+                          <LayoutDashboard className="mr-2 h-4 w-4" />
+                          <span>Dashboard Admin</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuItem asChild className="hover:bg-amber-500/10 hover:text-amber-500 focus:bg-amber-500/10 focus:text-amber-500 cursor-pointer">
                       <Link href="/profile" className="flex w-full items-center">
                         <Settings className="mr-2 h-4 w-4" />
@@ -267,6 +275,14 @@ export default function Navbar() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-stone-800" />
                 <DropdownMenuGroup>
+                  {session.user.role === "admin" && (
+                    <DropdownMenuItem asChild className="hover:bg-amber-500/10 hover:text-amber-500 focus:bg-amber-500/10 focus:text-amber-500 cursor-pointer" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Link href="/dashboard" className="flex w-full items-center">
+                        <LayoutDashboard className="mr-2 h-4 w-4" />
+                        <span>Dashboard Admin</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem asChild className="hover:bg-amber-500/10 hover:text-amber-500 focus:bg-amber-500/10 focus:text-amber-500 cursor-pointer" onClick={() => setIsMobileMenuOpen(false)}>
                     <Link href="/profile" className="flex w-full items-center">
                       <Settings className="mr-2 h-4 w-4" />
