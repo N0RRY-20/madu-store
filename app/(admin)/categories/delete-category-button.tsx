@@ -19,7 +19,7 @@ export function DeleteCategoryButton({
   categoryId,
   categoryName,
 }: {
-  categoryId: string;
+  categoryId: number;
   categoryName: string;
 }) {
   const handleDelete = async () => {

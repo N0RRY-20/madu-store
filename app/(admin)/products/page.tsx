@@ -67,7 +67,7 @@ export default async function ProductsPage() {
                 <TableRow key={product.id}>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>
-                    <Badge variant="secondary">{product.category}</Badge>
+                    <Badge variant="secondary">{product.categoryName ?? "Tanpa Kategori"}</Badge>
                   </TableCell>
                   <TableCell className="text-right">
                     Rp {product.price.toLocaleString("id-ID")}

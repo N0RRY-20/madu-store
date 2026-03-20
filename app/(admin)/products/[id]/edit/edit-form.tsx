@@ -11,7 +11,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 type Category = {
-  id: string;
+  id: number;
   name: string;
 };
 
@@ -21,7 +21,7 @@ type Product = {
   description: string | null;
   price: number;
   stock: number;
-  category: string;
+  category: number;
   imageUrl: string | null;
   weight: number | null;
 };
@@ -89,7 +89,7 @@ export function EditProductForm({
                 >
                   <option value="">Pilih Kategori...</option>
                   {categories.map((cat) => (
-                    <option key={cat.id} value={cat.name}>
+                    <option key={cat.id} value={cat.id}>
                       {cat.name}
                     </option>
                   ))}

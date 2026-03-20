@@ -11,7 +11,7 @@ import { DeleteCategoryButton } from "./delete-category-button";
 export function CategoryRow({
   category,
 }: {
-  category: { id: string; name: string };
+  category: { id: number; name: string };
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(category.name);

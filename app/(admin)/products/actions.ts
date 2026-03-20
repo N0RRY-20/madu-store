@@ -2,6 +2,7 @@
 
 import { db } from "@/db";
 import { products } from "@/db/schema/product-schema";
+import { categories } from "@/db/schema/category-schema";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
@@ -80,7 +81,25 @@ export async function createProduct(formData: FormData) {
 
 // ===== READ ALL =====
 export async function getProducts() {
-  return await db.select().from(products).orderBy(products.createdAt);
+  return await db
+    .select({
+      id: products.id,
+      name: products.name,
+      slug: products.slug,
+      description: products.description,
+      price: products.price,
+      stock: products.stock,
+      category: products.category,
+      categoryName: categories.name,
+      imageUrl: products.imageUrl,
+      weight: products.weight,
+      isActive: products.isActive,
+      createdAt: products.createdAt,
+      updatedAt: products.updatedAt,
+    })
+    .from(products)
+    .leftJoin(categories, eq(products.category, categories.id))
+    .orderBy(products.createdAt);
 }
 
 // ===== READ ONE =====

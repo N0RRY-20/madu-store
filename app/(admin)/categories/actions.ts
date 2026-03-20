@@ -18,14 +18,14 @@ export async function createCategory(formData: FormData) {
   revalidatePath("/products/create");
 }
 
-export async function updateCategory(id: string, name: string) {
+export async function updateCategory(id: number, name: string) {
   await db.update(categories).set({ name }).where(eq(categories.id, id));
 
   revalidatePath("/categories");
   revalidatePath("/products/create");
 }
 
-export async function deleteCategory(id: string) {
+export async function deleteCategory(id: number) {
   await db.delete(categories).where(eq(categories.id, id));
   revalidatePath("/categories");
   revalidatePath("/products/create");
