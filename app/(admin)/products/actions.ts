@@ -32,7 +32,7 @@ export async function createProduct(formData: FormData) {
   const description = formData.get("description") as string;
   const price = parseInt(formData.get("price") as string);
   const stock = parseInt(formData.get("stock") as string);
-  const category = formData.get("category") as string;
+  const category = parseInt(formData.get("category") as string);
   const weight = parseInt(formData.get("weight") as string) || null;
   
   const imageFile = formData.get("imageUrl") as File | null;
@@ -99,7 +99,7 @@ export async function updateProduct(id: string, formData: FormData) {
   const description = formData.get("description") as string;
   const price = parseInt(formData.get("price") as string);
   const stock = parseInt(formData.get("stock") as string);
-  const category = formData.get("category") as string;
+  const category = parseInt(formData.get("category") as string);
   const imageUrl = formData.get("imageUrl") as string;
   const weight = parseInt(formData.get("weight") as string) || null;
 

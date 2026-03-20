@@ -20,7 +20,7 @@ import {
 import imageCompression from "browser-image-compression";
 
 type Category = {
-  id: string;
+  id: number;
   name: string;
 };
 
@@ -29,7 +29,7 @@ const formSchema = z.object({
     .string()
     .min(3, "Nama produk minimal 3 karakter.")
     .max(100, "Nama produk maksimal 100 karakter."),
-  category: z.string().min(1, "Kategori harus dipilih."),
+  category: z.number().min(1, "Kategori harus dipilih."),
   description: z
     .string()
     .max(1000, "Deskripsi maksimal 1000 karakter.")
@@ -50,7 +50,7 @@ export function CreateProductForm({ categories }: { categories: Category[] }) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
-      category: "",
+      category: 0,
       description: "",
       price: 0,
       stock: 0,
@@ -62,7 +62,7 @@ export function CreateProductForm({ categories }: { categories: Category[] }) {
   async function onSubmit(data: FormValues) {
     const formData = new FormData();
     formData.set("name", data.name);
-    formData.set("category", data.category);
+    formData.set("category", String(data.category));
     formData.set("description", data.description || "");
     formData.set("price", String(data.price));
     formData.set("stock", String(data.stock));
@@ -174,14 +174,20 @@ export function CreateProductForm({ categories }: { categories: Category[] }) {
                       {categories.length > 0 ? (
                         <>
                           <select
-                            {...field}
                             id="product-category"
+                            name={field.name}
+                            ref={field.ref}
+                            onBlur={field.onBlur}
+                            value={field.value}
+                            onChange={(e) =>
+                              field.onChange(parseInt(e.target.value) || 0)
+                            }
                             aria-invalid={fieldState.invalid}
                             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                           >
-                            <option value="">Pilih Kategori...</option>
+                            <option value="0">Pilih Kategori...</option>
                             {categories.map((cat) => (
-                              <option key={cat.id} value={cat.name}>
+                              <option key={cat.id} value={cat.id}>
                                 {cat.name}
                               </option>
                             ))}

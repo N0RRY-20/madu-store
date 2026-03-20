@@ -1,6 +1,6 @@
-import { pgTable, text, uuid } from "drizzle-orm/pg-core";
+import { pgTable, text, serial } from "drizzle-orm/pg-core";
 
 export const categories = pgTable("categories", {
-  id: uuid("id").defaultRandom().primaryKey(),
+  id: serial("id").primaryKey(),
   name: text("name").notNull().unique(),
 });

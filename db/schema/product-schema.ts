@@ -1,4 +1,12 @@
-import { pgTable, text, integer, boolean, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  text,
+  integer,
+  boolean,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { categories } from "./category-schema";
 
 // =========================================
 // Tabel Products — Produk Madu
@@ -10,7 +18,9 @@ export const products = pgTable("products", {
   description: text("description"),
   price: integer("price").notNull(), // Harga dalam Rupiah
   stock: integer("stock").notNull().default(0),
-  category: text("category").notNull().default("Madu Hutan"),
+  category: integer("category")
+    .references(() => categories.id)
+    .notNull(),
   imageUrl: text("image_url"),
   weight: integer("weight"), // Berat dalam gram
   isActive: boolean("is_active").notNull().default(true),

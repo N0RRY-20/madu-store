@@ -5,36 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1773378045516,
-      "tag": "0000_fresh_quasimodo",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1773452435669,
-      "tag": "0001_wet_the_santerians",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1773454884569,
-      "tag": "0002_lush_abomination",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1773456330976,
-      "tag": "0003_loose_komodo",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1773460469352,
-      "tag": "0004_careless_wrecker",
+      "when": 1773977276107,
+      "tag": "0000_fluffy_mantis",
       "breakpoints": true
     }
   ]
